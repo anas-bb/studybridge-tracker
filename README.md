@@ -13,7 +13,7 @@
 ## Key features
 
 - Record a study date, subject, duration, and a short learning note.
-- Validate subjects, whole-number durations (1–720 minutes), and note length before saving.
+- Validate subjects, whole-number durations (1–720 minutes), and non-empty notes up to 500 characters after trimming whitespace before saving.
 - Filter the history by subject.
 - See total hours, session count, and active study days, with a chart of hours by subject.
 - Download the filtered history as a CSV file.
@@ -77,7 +77,7 @@ python -m pip install -r requirements-dev.txt
 python -m pytest -v
 ```
 
-`test_logic.py` tests valid input and rejection of unsupported subjects, invalid durations (including non-integers), and empty or overlong notes. The tests exercise the validation logic without accessing the local database.
+`test_logic.py` tests valid input and rejection of unsupported subjects, invalid durations (including non-integers), and empty notes or notes longer than 500 characters after trimming whitespace. The tests exercise the validation logic without accessing the local database.
 
 ## Future improvements
 
